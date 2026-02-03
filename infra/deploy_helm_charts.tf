@@ -17,27 +17,27 @@
 // Enable access to the configuration of the Google Cloud provider.
 data "google_client_config" "default" {}
 
-resource "helm_release" "helm_chart_multi_cluster_ingress" {
-  name      = "helm-chart-multi-cluster-ingress"
-  chart     = "${path.module}/helm_chart_multi_cluster_ingress"
-  namespace = "frontend"
-  set {
-    name  = "projectId"
-    value = var.project_id
-  }
-  set {
-    name  = "resourceNameSuffix"
-    value = var.resource_name_suffix
-  }
-  depends_on = [
-    kubernetes_job.kubernetes_manifests_deployer_job, # This allows us to wait for the MCI CRDs.
-    time_sleep.wait_after_destroying_mci_k8s_and_before_destroying_mci_feature
-  ]
-}
+# resource "helm_release" "helm_chart_multi_cluster_ingress" {
+#   name      = "helm-chart-multi-cluster-ingress"
+#   chart     = "${path.module}/helm_chart_multi_cluster_ingress"
+#   namespace = "frontend"
+#   set {
+#     name  = "projectId"
+#     value = var.project_id
+#   }
+#   set {
+#     name  = "resourceNameSuffix"
+#     value = var.resource_name_suffix
+#   }
+#   depends_on = [
+#     kubernetes_job.kubernetes_manifests_deployer_job, # This allows us to wait for the MCI CRDs.
+#     time_sleep.wait_after_destroying_mci_k8s_and_before_destroying_mci_feature
+#   ]
+# }
 
-resource "time_sleep" "wait_after_destroying_mci_k8s_and_before_destroying_mci_feature" {
-  destroy_duration = "300s"
-  depends_on = [
-    google_gke_hub_feature.multi_cluster_ingress_feature
-  ]
-}
+# resource "time_sleep" "wait_after_destroying_mci_k8s_and_before_destroying_mci_feature" {
+#   destroy_duration = "300s"
+#   depends_on = [
+#     google_gke_hub_feature.multi_cluster_ingress_feature
+#   ]
+# }

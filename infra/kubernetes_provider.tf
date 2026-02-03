@@ -16,7 +16,7 @@
 
 // Connect a Kubernetes provider to the config cluster.
 provider "kubernetes" {
-  host                   = "https://${google_container_cluster.my_cluster_config.endpoint}"
-  cluster_ca_certificate = base64decode(google_container_cluster.my_cluster_config.master_auth[0].cluster_ca_certificate)
+  host                   = "https://${google_container_cluster.my_cluster_usa.endpoint}"
+  cluster_ca_certificate = base64decode(google_container_cluster.my_cluster_usa.master_auth[0].cluster_ca_certificate)
   token                  = data.google_client_config.default.access_token
 }

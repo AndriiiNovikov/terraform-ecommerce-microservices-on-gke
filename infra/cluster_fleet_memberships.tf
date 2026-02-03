@@ -23,35 +23,36 @@ resource "google_gke_hub_membership" "my_fleet_membership_usa" {
     }
   }
   depends_on = [
-    module.enable_multi_cluster_google_apis
+    # module.enable_multi_cluster_google_apis
+    google_container_cluster.my_cluster_usa
   ]
   provider = google-beta
 }
 
-resource "google_gke_hub_membership" "my_fleet_membership_europe" {
-  membership_id = "my-fleet-membership-europe${var.resource_name_suffix}"
-  project       = var.project_id
-  endpoint {
-    gke_cluster {
-      resource_link = "//container.googleapis.com/${google_container_cluster.my_cluster_europe.id}"
-    }
-  }
-  depends_on = [
-    module.enable_multi_cluster_google_apis
-  ]
-  provider = google-beta
-}
+# resource "google_gke_hub_membership" "my_fleet_membership_europe" {
+#   membership_id = "my-fleet-membership-europe${var.resource_name_suffix}"
+#   project       = var.project_id
+#   endpoint {
+#     gke_cluster {
+#       resource_link = "//container.googleapis.com/${google_container_cluster.my_cluster_europe.id}"
+#     }
+#   }
+#   depends_on = [
+#     module.enable_multi_cluster_google_apis
+#   ]
+#   provider = google-beta
+# }
 
-resource "google_gke_hub_membership" "my_fleet_membership_config" {
-  membership_id = "my-fleet-membership-config${var.resource_name_suffix}"
-  project       = var.project_id
-  endpoint {
-    gke_cluster {
-      resource_link = "//container.googleapis.com/${google_container_cluster.my_cluster_config.id}"
-    }
-  }
-  depends_on = [
-    module.enable_multi_cluster_google_apis
-  ]
-  provider = google-beta
-}
+# resource "google_gke_hub_membership" "my_fleet_membership_config" {
+#   membership_id = "my-fleet-membership-config${var.resource_name_suffix}"
+#   project       = var.project_id
+#   endpoint {
+#     gke_cluster {
+#       resource_link = "//container.googleapis.com/${google_container_cluster.my_cluster_config.id}"
+#     }
+#   }
+#   depends_on = [
+#     module.enable_multi_cluster_google_apis
+#   ]
+#   provider = google-beta
+# }

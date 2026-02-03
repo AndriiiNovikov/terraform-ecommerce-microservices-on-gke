@@ -39,6 +39,23 @@ resource "kubernetes_job" "kubernetes_manifests_deployer_job" {
         container {
           name  = "kubernetes-manifests-deployer"
           image = "us-docker.pkg.dev/google-samples/containers/gke/kubernetes-manifests-deployer:v0.0.0.3"
+
+          command = ["/bin/bash", "-c"]
+          args = [
+            <<-EOT
+            set -e
+            echo "Connecting to the single cluster..."
+            gcloud container clusters get-credentials my-cluster-usa${var.resource_name_suffix} --region us-west1
+            echo "Applying manifests..."
+            kubectl apply -f /kubernetes_manifests/
+            echo "Done!"
+            EOT
+          ]
+
+          env {
+            name  = "CLUSTERS"
+            value = "my-cluster-usa${var.resource_name_suffix}"
+          }
           env {
             name  = "PROJECT_ID"
             value = var.project_id
@@ -67,12 +84,11 @@ resource "kubernetes_job" "kubernetes_manifests_deployer_job" {
     create = "900s"
   }
   depends_on = [
-    google_container_cluster.my_cluster_europe,
     google_container_cluster.my_cluster_usa,
     google_project_iam_member.google_service_account_is_kubernetes_admin,
     google_service_account_iam_member.allow_kubernetes_sa_to_impersonate_google_cloud_sa,
     kubernetes_service_account.kubernetes_manifests_deployer_service_account,
-    module.enable_multi_cluster_google_apis,
+
   ]
 }
 
@@ -86,7 +102,7 @@ resource "kubernetes_service_account" "kubernetes_manifests_deployer_service_acc
     }
   }
   depends_on = [
-    google_container_cluster.my_cluster_config
+    google_container_cluster.my_cluster_usa
   ]
 }
 
