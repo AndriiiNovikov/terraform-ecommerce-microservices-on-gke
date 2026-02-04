@@ -40,15 +40,17 @@ resource "kubernetes_job" "kubernetes_manifests_deployer_job" {
           name  = "kubernetes-manifests-deployer"
           image = "us-docker.pkg.dev/google-samples/containers/gke/kubernetes-manifests-deployer:v0.0.0.3"
 
+          # МИ ПЕРЕКРИВАЄМО ВНУТРІШНЮ ЛОГІКУ КОСТИЛЬОМ:
           command = ["/bin/bash", "-c"]
           args = [
             <<-EOT
             set -e
-            echo "Connecting to the single cluster..."
+            echo "Connecting to cluster..."
             gcloud container clusters get-credentials my-cluster-usa${var.resource_name_suffix} --region us-west1
-            echo "Applying manifests..."
-            kubectl apply -f /kubernetes_manifests/
-            echo "Done!"
+            echo "Deploying manifests..."
+            # Використовуємо -R щоб обійти всі підпапки з маніфестами
+            kubectl apply -f /kubernetes_manifests/ -R
+            echo "Deployment finished successfully!"
             EOT
           ]
 
